@@ -19,8 +19,8 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`):
      containing `∞`, and halfplanes).
 2. **`Schottky.treeModulus_eq`** (**Theorem 1.2**, Step 1, TeX lines `323–331` & `477–486`, proved
    in `Schottky/Tree.lean`):
-   - For arbitrary subdivision lengths `L : ℕ → ℕ`, proves the exact rooted vertex modulus identity
-     `treeModulus L = (1 + treeSeries L)⁻¹` in `ℝ≥0∞`.
+   - For arbitrary positive subdivision lengths `L : ℕ → ℕ` (`∀ k, 0 < L k`), proves the exact
+     rooted vertex modulus identity `treeModulus L = (1 + treeSeries L)⁻¹` in `ℝ≥0∞`.
 3. **`Schottky.compact_chain_obstruction`** (**Theorem 1.5(a)**, TeX lines `345–355` & `830–840`,
    proved in `Schottky/ChainModulus.lean` via `Schottky/Caps.lean`):
    - For pairwise disjoint open round spherical caps on the chordal unit 2-sphere `CapSphere ⊂ ℝ³`,
@@ -59,7 +59,7 @@ Recorded honestly in `CLAIM_MAP.tsv` and `AUDIT_NOTES.md`:
 ## 4. Verification
 
 Independently verified from a cold clone of the frozen bundle (`2c616e691739775d5f83c77be22dc554280bdf85`,
-tree `0dcece991172c8a8ef2e34b3fe9810092b3b6ca0`; all `35` remaining files including all `20` `.lean`
+tree `0dcece991172c8a8ef2e34b3fe9810092b3b6ca0`; all `34` remaining files including all `20` `.lean`
 files, `comparator.json`, `CLAIM_MAP.tsv`, and scripts carry over byte-identically) on Lean `v4.35.0`
 (`eb6cafb7290e8bd5f2937522d8d804f58f02bafc`):
 

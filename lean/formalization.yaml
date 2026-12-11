@@ -10,11 +10,12 @@ project:
     statement-side sorry placeholders) compares three 100% unconditional theorems with exact
     definition matching strictly on Lean's three standard axioms (propext, Classical.choice,
     Quot.sound): (1) Schottky.chains_threshold (Theorem 1.1 / Problem 3.15: for the paper's
-    explicit parallel-row open ellipse family on OnePoint C indexed by row sizes N k >= 2, proves
-    both directions TopologicallySchottky (rowResidual N) <-> Summable (fun k => 1 / N k) under
+    explicit parallel-row open ellipse family on OnePoint C indexed by positive row sizes 0 < N k
+    with N k -> infinity (Filter.Tendsto N Filter.atTop Filter.atTop), proves both directions
+    TopologicallySchottky (⋃ i, rowRegionFamily N i)ᶜ <-> Summable (fun k => 1 / (N k : ℝ)) under
     full sphere homeomorphisms); (2) Schottky.treeModulus_eq (Theorem 1.2 Step 1: exact rooted
-    vertex modulus (1 + treeSeries L)^(-1) in ENNReal for arbitrary nonnegative binary-tree
-    subdivision lengths L); and (3) Schottky.compact_chain_obstruction (Theorem 1.5(a): exact
+    vertex modulus (1 + treeSeries L)^(-1) in ENNReal for arbitrary positive binary-tree
+    subdivision lengths L (∀ k, 0 < L k)); and (3) Schottky.compact_chain_obstruction (Theorem 1.5(a): exact
     constant-16 finite contact-chain vertex-modulus upper bound <= 16 / d^2 and < top for pairwise
     disjoint open round spherical caps on the chordal unit 2-sphere in R^3, including empty
     endpoint sets). Supporting unconditional modules under lean/Schottky/ (17 modules, 72
@@ -179,8 +180,9 @@ alignment:
   statements:
   - source: >-
       Theorem 1.1 / Problem 3.15 (lines 307-320): for the explicit parallel-row open ellipse family
-      with row sizes N_k >= 2, the residual set is topologically Schottky under a sphere
-      homeomorphism if and only if sum (1 / N_k) converges.
+      with positive row sizes N_k -> infinity (0 < N k and Filter.Tendsto N Filter.atTop
+      Filter.atTop), the residual set (⋃ i, rowRegionFamily N i)ᶜ is topologically Schottky under a
+      sphere homeomorphism if and only if sum (1 / N_k) converges.
     lean: Schottky.chains_threshold
     module: RegistryChallenge
     status: proved
@@ -189,7 +191,8 @@ alignment:
       Schottky.Necessity and Schottky.Sufficiency (linear counterexample in problem_315_negative).
   - source: >-
       Theorem 1.2, Step 1 (lines 323-331 and 477-486): the rooted vertex modulus of the subdivided
-      binary tree with nonnegative subdivision lengths L_k equals (1 + sum L_k / 2^k)^(-1).
+      binary tree with positive subdivision lengths L_k >= 1 (∀ k, 0 < L k) equals
+      (1 + sum_{k>=1} L_k / 2^k)^(-1) (0-indexed in Lean as treeSeries L = sum_{k>=0} L_k / 2^(k+1)).
     lean: Schottky.treeModulus_eq
     module: RegistryChallenge
     status: proved

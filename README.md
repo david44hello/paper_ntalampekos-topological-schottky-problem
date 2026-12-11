@@ -18,13 +18,14 @@ problem has a negative answer* (`v1.03`):
   lines, pure Mathlib, zero external hypotheses, `"definition_names": []`, 3 deliberate
   statement-side `sorry` placeholders):**
   1. `Schottky.chains_threshold` (**Theorem 1.1**): for the explicit parallel-row open ellipse
-     family on `OnePoint ℂ` indexed by row sizes `N : ℕ → ℕ` (`N k ≥ 2`), proves both directions of
-     the exact equivalence `TopologicallySchottky (rowResidual N) ↔ Summable (fun k => (1 : ℝ) / N k)`
+     family on `OnePoint ℂ` indexed by positive row sizes `N : ℕ → ℕ` (`∀ k, 0 < N k` and
+     `Filter.Tendsto N Filter.atTop Filter.atTop`), proves both directions of the exact equivalence
+     `TopologicallySchottky (⋃ i, rowRegionFamily N i)ᶜ ↔ Summable (fun k => 1 / (N k : ℝ))`
      (including open disks, closed-disk exteriors with `∞`, and halfplanes as round disks, and full
      sphere homeomorphisms).
-  2. `Schottky.treeModulus_eq` (**Theorem 1.2**, combinatorial part): for arbitrary nonnegative
-     subdivision lengths `L : ℕ → ℕ`, proves the exact rooted vertex modulus identity
-     `treeModulus L = (1 + treeSeries L)⁻¹` in `ℝ≥0∞`.
+  2. `Schottky.treeModulus_eq` (**Theorem 1.2**, combinatorial part): for arbitrary positive
+     subdivision lengths `L : ℕ → ℕ` (`∀ k, 0 < L k`), proves the exact rooted vertex modulus
+     identity `treeModulus L = (1 + treeSeries L)⁻¹` in `ℝ≥0∞`.
   3. `Schottky.compact_chain_obstruction` (**Theorem 1.5(a)**): for pairwise disjoint open round
      spherical caps on the unit 2-sphere `CapSphere ⊂ ℝ³` with chordal metric, proves the exact
      constant-16 finite contact-chain vertex-modulus bound
