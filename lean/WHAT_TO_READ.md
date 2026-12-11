@@ -13,10 +13,10 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`):
 1. **`Schottky.chains_threshold`** (**Theorem 1.1**, TeX lines `307–320`, proved in
    `Schottky/Threshold.lean` via `Schottky/Necessity.lean` and `Schottky/Sufficiency.lean`):
    - For the paper's explicit parallel-row open ellipse family on `OnePoint ℂ` indexed by
-     `N : ℕ → ℕ` (`∀ k, 2 ≤ N k`), proves both directions
-     `TopologicallySchottky (rowResidual N) ↔ Summable (fun k => (1 : ℝ) / N k)` over full sphere
-     homeomorphisms (with round regions covering open disks, closed-disk exteriors containing `∞`,
-     and halfplanes).
+     `N : ℕ → ℕ` (`∀ k, 0 < N k` and `Tendsto N atTop atTop`), proves both directions
+     `TopologicallySchottky (⋃ i, rowRegionFamily N i)ᶜ ↔ Summable (fun k => (1 : ℝ) / N k)` over
+     full sphere homeomorphisms (with round regions covering open disks, closed-disk exteriors
+     containing `∞`, and halfplanes).
 2. **`Schottky.treeModulus_eq`** (**Theorem 1.2**, Step 1, TeX lines `323–331` & `477–486`, proved
    in `Schottky/Tree.lean`):
    - For arbitrary subdivision lengths `L : ℕ → ℕ`, proves the exact rooted vertex modulus identity
@@ -58,6 +58,34 @@ Recorded honestly in `CLAIM_MAP.tsv` and `AUDIT_NOTES.md`:
 
 ## 4. Verification
 
-See `scripts/check.sh`, `PrintAxioms.lean`, `CLAIM_MAP.tsv`, and `AUDIT_NOTES.md`. Pending
-independent cold verification receipts (`scripts/check.sh`, `PrintAxioms.lean`, independent
-`leanchecker` `.olean` replay, and sandboxed `bwrap` `lake comparator` across all kernels).
+Independently verified from a cold clone of the frozen bundle (`2c616e691739775d5f83c77be22dc554280bdf85`,
+tree `0dcece991172c8a8ef2e34b3fe9810092b3b6ca0`; all `35` remaining files including all `20` `.lean`
+files, `comparator.json`, `CLAIM_MAP.tsv`, and scripts carry over byte-identically) on Lean `v4.35.0`
+(`eb6cafb7290e8bd5f2937522d8d804f58f02bafc`):
+
+- **Cold `bash scripts/check.sh`:** `Build completed successfully` (`3,812` / `2,485` / `3,799` jobs),
+  **`0` errors and `0` warnings** across all `18` zero-sorry proof modules (`3` deliberate
+  statement-side `sorry` placeholders confined to `RegistryChallenge.lean`);
+  `FROZEN_STATEMENTS_SHA256SUMS` `2/2 OK`; `Verified 75 named axiom reports, including all 3
+  compared declarations`; clean git working tree.
+- **Full Public Axiom Probe:** All `85/85` public `Schottky.*` theorems depend strictly on
+  `[propext, Classical.choice, Quot.sound]` (`0` custom axioms, `0` `native_decide`).
+- **Whole-Library Kernel Replay (`7/7` kernels):**
+  - `leanchecker` `.olean` replay: `18/18` proof modules accepted (`318 s`, peak RSS `3.3 GB`).
+  - `leanexport`: `239/239` safe names (`missing=0`, `2` skipped unsafe/partial native-replay-only),
+    `50,366` declaration records (`339,045,590` bytes, SHA-256
+    `bbaf0c734417b2456cd40342adbfa52603ac6a22e9bc67432f541eadefbce19e`), axioms strictly
+    `[propext, Quot.sound, Classical.choice]`.
+  - Accepted by all `6/6` bundled export checkers (`leanchecker --from-export`,
+    `leanchecker-paranoid --from-export`, `lean4lean --import` `50,363` decls, bundled `nanoda`
+    `52,408` decls, `con-leche --verified` `50,366` decls, `con-ron --verified` `50,366` decls)
+    plus standalone **`nanoda 0.4.32`** (`52,408` decls, `0` typechecker errors).
+- **Sandboxed `bwrap` `lake comparator` (`4/4` PASS, `7/7` kernels across all `3` targets,
+  `"definition_names": []`):**
+  1. Standard (`Lean default`): `Your solution is okay!`;
+  2. External standalone `nanoda 0.4.32` (7th kernel): `Your solution is okay!`;
+  3. `--paranoid` (all `6/6` bundled kernels: `Lean paranoid`, `lean4lean` `50,098` decls, bundled
+     `nanoda`, `con-leche --verified` `50,101` decls, `con-ron --verified` `50,101` decls,
+     `Lean default`): `Your solution is okay!`;
+  4. Negative-control mutation (`(hL : ∀ k, 0 < L k)` -> `(hL : ∀ k, 1 < L k)` in
+     `Schottky.treeModulus_eq`): rejected (`exit 1`).

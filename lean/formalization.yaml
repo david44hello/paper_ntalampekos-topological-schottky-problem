@@ -161,9 +161,19 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pre-freeze statement audit completed with zero defects on lean/RegistryChallenge.lean (all 3
-    targets); pending independent cold verification receipts (cold build, PrintAxioms, leanchecker
-    replay, and sandboxed lake comparator).
+    Independent statement audit against frozen v1.03 TeX/PDF and cold verification passed with zero
+    defects on Lean 4.35.0 (commit 2c616e691739775d5f83c77be22dc554280bdf85, tree
+    0dcece991172c8a8ef2e34b3fe9810092b3b6ca0; all 20 .lean files, comparator.json, CLAIM_MAP.tsv,
+    and scripts carry over byte-identically): cold scripts/check.sh passed with 0 errors and 0
+    warnings across all 18 zero-sorry proof modules (3,812 / 2,485 / 3,799 jobs, 75/75 named axiom
+    reports); full public axiom probe verified 85/85 Schottky.* theorems strictly on [propext,
+    Classical.choice, Quot.sound]; whole-library replay passed leanchecker olean replay (18/18
+    modules) and all 7/7 export checkers on 50,366 records (SHA-256 bbaf0c73...: leanchecker,
+    leanchecker-paranoid, lean4lean 50,363 decls, bundled nanoda 52,408 decls, con-leche --verified
+    50,366 decls, con-ron --verified 50,366 decls, plus standalone nanoda 0.4.32 52,408 decls); and
+    sandboxed bwrap lake comparator passed 4/4 across all 3 targets (standard, external standalone
+    nanoda 0.4.32, --paranoid 6/6 bundled kernels: lean4lean 50,098, con-leche/con-ron 50,101, and
+    negative-control mutation rejected exit 1).
 alignment:
   namespace: Schottky
   statements:
