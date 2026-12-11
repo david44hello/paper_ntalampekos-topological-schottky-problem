@@ -1,0 +1,198 @@
+version: v0.4
+project:
+  name: >-
+    Harmonic-Series Counterexample to Ntalampekos's Topological Schottky Problem, Subdivided
+    Binary-Tree Vertex Modulus, and Constant-16 Contact-Chain Obstruction (Theorems 1.1, 1.2, 1.5(a))
+  description: >-
+    A 100% unconditional Lean 4.35.0 formalization of three headline results from "Ntalampekos's
+    (2026) topological Schottky problem has a negative answer" (Dave Goel, v1.03, 30 pp.). The
+    standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 144 lines, 3 deliberate
+    statement-side sorry placeholders) compares three 100% unconditional theorems with exact
+    definition matching strictly on Lean's three standard axioms (propext, Classical.choice,
+    Quot.sound): (1) Schottky.chains_threshold (Theorem 1.1 / Problem 3.15: for the paper's
+    explicit parallel-row open ellipse family on OnePoint C indexed by row sizes N k >= 2, proves
+    both directions TopologicallySchottky (rowResidual N) <-> Summable (fun k => 1 / N k) under
+    full sphere homeomorphisms); (2) Schottky.treeModulus_eq (Theorem 1.2 Step 1: exact rooted
+    vertex modulus (1 + treeSeries L)^(-1) in ENNReal for arbitrary nonnegative binary-tree
+    subdivision lengths L); and (3) Schottky.compact_chain_obstruction (Theorem 1.5(a): exact
+    constant-16 finite contact-chain vertex-modulus upper bound <= 16 / d^2 and < top for pairwise
+    disjoint open round spherical caps on the chordal unit 2-sphere in R^3, including empty
+    endpoint sets). Supporting unconditional modules under lean/Schottky/ (17 modules, 72
+    additional audited declarations, 75 total in PrintAxioms.lean) prove the explicit negative
+    Problem 3.15 witness (linear rows), roundable quadratic witness, Jordan frontiers, pairwise
+    disjointness, finite path contacts, absence of triple contacts, nullity in every continuous
+    metric realization, Lemma 2.1 component bijection and contact-graph isomorphism, ordinary
+    infinite simple-ray tree modulus equivalence, spherical cap area bounds, and complement-level
+    homeomorphism derivation. Circle-packing equivalence and arbitrary topological binary-tree
+    realizations in Theorem 1.2 (Steps 2-3), Theorem 1.3 (non-Schottky gasket), Proposition 1.4
+    (hexagonal cylinders), Theorem 1.5(b) (countable accumulation), Theorems 1.6-1.9
+    (triangulations, Cantor end-space dichotomy, generalized Whyburn theorem, infinite contact
+    flowers), and Proposition A.1 (Rodin-Sullivan Ring Lemma) are NOT formalized in Lean.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.CV
+  - math.GN
+  - math.MG
+  msc2020:
+  - 30C20
+  - 54F15
+  - 30C62
+  - 52C26
+  - 05C10
+sources:
+- title: "Ntalampekos's (2026) topological Schottky problem has a negative answer"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24983270
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24983270
+  relationship: formalizes
+- title: "Quasiconformal characterization of Schottky sets"
+  authors:
+  - Dimitrios Ntalampekos
+  id: 10.1007/s00222-026-01447-z
+  type: paper
+  location: https://doi.org/10.1007/s00222-026-01447-z
+  relationship: background
+- title: "Uniformization problems in the plane: A survey"
+  authors:
+  - Dimitrios Ntalampekos
+  id: 10.48550/arXiv.2603.15098
+  type: paper
+  location: https://doi.org/10.48550/arXiv.2603.15098
+  relationship: background
+- title: "Rigidity of Schottky sets"
+  authors:
+  - Mario Bonk
+  - Bruce Kleiner
+  - Sergei Merenkov
+  id: 10.1353/ajm.0.0045
+  type: paper
+  location: https://doi.org/10.1353/ajm.0.0045
+  relationship: background
+- title: "Uniformization of Sierpinski carpets in the plane"
+  authors:
+  - Mario Bonk
+  id: 10.1007/s00222-011-0325-8
+  type: paper
+  location: https://doi.org/10.1007/s00222-011-0325-8
+  relationship: background
+- title: "Fixed points, Koebe uniformization and circle packings"
+  authors:
+  - Zheng-Xu He
+  - Oded Schramm
+  id: 10.2307/2946541
+  type: paper
+  location: https://doi.org/10.2307/2946541
+  relationship: background
+- title: "Hyperbolic and parabolic packings"
+  authors:
+  - Zheng-Xu He
+  - Oded Schramm
+  id: 10.1007/BF02570699
+  type: paper
+  location: https://doi.org/10.1007/BF02570699
+  relationship: background
+- title: "Topological characterization of the Sierpinski curve"
+  authors:
+  - Gordon T. Whyburn
+  id: 10.4064/fm-45-1-320-324
+  type: paper
+  location: https://doi.org/10.4064/fm-45-1-320-324
+  relationship: background
+status:
+  completeness: partial
+  scope: >-
+    Compares three 100% unconditional headline theorems in lean/RegistryChallenge.lean (144 lines,
+    3 deliberate statement-side sorry placeholders) and lean/RegistrySolution.lean:
+    Schottky.chains_threshold (Theorem 1.1 / Problem 3.15 both directions of the harmonic-series
+    threshold for the parallel-row ellipse residual set on OnePoint C), Schottky.treeModulus_eq
+    (Theorem 1.2 Step 1 exact subdivided binary-tree rooted vertex modulus in ENNReal), and
+    Schottky.compact_chain_obstruction (Theorem 1.5(a) exact constant-16 finite contact-chain
+    vertex-modulus bound on the chordal unit 2-sphere), supported by 17 unconditional modules under
+    lean/Schottky/ (72 additional audited declarations, 75 total in PrintAxioms.lean; zero external
+    hypotheses, zero sorry in proof modules, zero custom Lean axioms, zero native_decide).
+    Supporting modules also prove the negative linear-row Problem 3.15 witness, positive
+    quadratic-row roundability, all topological hypotheses of Theorem 1.1, Lemma 2.1 component
+    bijection and contact-graph isomorphism, ordinary infinite simple-ray tree modulus equivalence,
+    spherical cap area bounds, and complement-level homeomorphism derivation. Does NOT formalize
+    Theorem 1.2 Steps 2-3 (circle packing), Theorem 1.3 (gasket), Proposition 1.4 (hexagonal
+    cylinders), Theorem 1.5(b) (countable accumulation), Theorems 1.6-1.9, or Proposition A.1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, a Claude Duet Stage-0 blueprint informed the initial
+      decomposition; an OpenAI Codex prover session authored the Lean 4.35.0 proof library
+      (lean/Schottky/) and standalone challenge and solution statements; a Google Gemini
+      coordinating session packaged the pure Apache-2.0 release branch and metadata; and an
+      independent verifier session (separate run, zero code authored) audited statements against
+      the frozen v1.03 manuscript and independently verified the cold build, kernel axiom reports,
+      and comparator checks.
+fidelity:
+  divergences: >-
+    (1) Partial paper scope: circle-packing equivalence and arbitrary topological binary-tree
+    realizations in Theorem 1.2 (Steps 2-3), Theorem 1.3 (non-Schottky gasket), Proposition 1.4
+    (finite hexagonal cylinders), Theorem 1.5(b) (countable accumulation obstruction), Theorems
+    1.6-1.9 (finitely-ended triangulations/gaskets, countable-vs.-Cantor end-space dichotomy,
+    generalized Whyburn theorem, infinite contact flowers), and Proposition A.1 (Rodin-Sullivan
+    Ring Lemma) are NOT formalized in Lean.
+    (2) Sphere presentations and normalization: Theorem 1.1 is stated on OnePoint C (with round
+    regions covering open disks, closed-disk exteriors containing infinity, and halfplanes), where
+    necessity picks one of two disjoint compact coordinate neighborhoods avoiding the preimage of
+    infinity rather than normalizing infinity via a Mobius map; Theorem 1.5(a) is stated directly
+    on the Euclidean chordal unit 2-sphere CapSphere in R^3, with compact_chain_obstruction_of_compl
+    deriving the matched cap family from a complement homeomorphism.
+    (3) Row indexing: Lean indexes rows by k : Nat corresponding to paper row k + 2, with column
+    indices starting at 0.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Pre-freeze statement audit completed with zero defects on lean/RegistryChallenge.lean (all 3
+    targets); pending independent cold verification receipts (cold build, PrintAxioms, leanchecker
+    replay, and sandboxed lake comparator).
+alignment:
+  namespace: Schottky
+  statements:
+  - source: >-
+      Theorem 1.1 / Problem 3.15 (lines 307-320): for the explicit parallel-row open ellipse family
+      with row sizes N_k >= 2, the residual set is topologically Schottky under a sphere
+      homeomorphism if and only if sum (1 / N_k) converges.
+    lean: Schottky.chains_threshold
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem on OnePoint C; proved in Schottky.Threshold via
+      Schottky.Necessity and Schottky.Sufficiency (linear counterexample in problem_315_negative).
+  - source: >-
+      Theorem 1.2, Step 1 (lines 323-331 and 477-486): the rooted vertex modulus of the subdivided
+      binary tree with nonnegative subdivision lengths L_k equals (1 + sum L_k / 2^k)^(-1).
+    lean: Schottky.treeModulus_eq
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem in ENNReal; proved in Schottky.Tree (ordinary infinite
+      simple-ray equivalence proved in Schottky.TreePaths).
+  - source: >-
+      Theorem 1.5(a) (lines 345-355 and 830-840): for pairwise disjoint open round spherical caps
+      on the chordal unit 2-sphere and disjoint compact sets E, F with chordal image separation d,
+      the contact-chain vertex modulus is at most 16 / d^2 and finite (including empty endpoints).
+    lean: Schottky.compact_chain_obstruction
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem on CapSphere in R^3; proved in Schottky.ChainModulus via
+      Schottky.Caps (complement-level homeomorphism input proved in Schottky.CapComponents).

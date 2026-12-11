@@ -1,18 +1,69 @@
-# Ntalampekos's (2026) topological Schottky problem has a negative answer
+# Counterexample and Vertex-Modulus Thresholds for Ntalampekos's Topological Schottky Problem — Lean 4 Formalization
 
-**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** 1.03 (First version: December 8, 2026)  
-**MSC 2020:** Primary 30C20, 54F15; Secondary 30C62, 52C26, 05C10
+**Author:** Dave Goel  
+**Paper version:** v1.03 (December 8, 2026)  
+**Paper:** *Ntalampekos's (2026) topological Schottky problem has a negative answer* (30 pp.)  
+**Paper DOI:** https://doi.org/10.5281/zenodo.24983270 (v1.03: https://doi.org/10.5281/zenodo.24983271)  
+**Hexagon:** https://hexagonmath.org/2612.00831
 
-## Abstract
+## Scope of the Lean 4 Formalization
 
-We answer Ntalampekos's (2026) topological Schottky problem in the negative. Three elementary necessary conditions—pairwise closures meet in at most one point, no three closures share a point, and diameters shrink to zero—do not suffice for a sphere homeomorphism to map the complement of disjoint Jordan regions onto a Schottky set (the complement of pairwise disjoint open round disks on the sphere). Counterexamples already occur for infinite null families whose contact components are finite paths of degree at most two (governed by an exact harmonic-series threshold), as well as for infinite binary trees and topological gaskets. We establish universal discrete-modulus obstructions on countably accumulating graphs, characterize finitely-ended planar triangulations and Apollonian gaskets via vertex extremal length, prove a sharp topological divide between countable and Cantor accumulation sets, and extend Whyburn's (1958) theorem to vanishing-diameter finite touching clusters and infinite contact stars. A complete topological characterization of Schottky sets remains open.
+This branch carries the pure Apache-2.0 Lean 4.35.0 formalization of the exact harmonic-series
+threshold disproving Ntalampekos's Problem 3.15 (**Theorem 1.1**), the exact combinatorial
+subdivided binary-tree vertex modulus (**Theorem 1.2**, Step 1), and the constant-16 compact
+contact-chain obstruction (**Theorem 1.5(a)**) from *Ntalampekos's (2026) topological Schottky
+problem has a negative answer* (`v1.03`):
 
-## Files
+- **Three standalone unconditional Palomar Comparator targets (`lean/RegistryChallenge.lean`, 144
+  lines, pure Mathlib, zero external hypotheses, `"definition_names": []`, 3 deliberate
+  statement-side `sorry` placeholders):**
+  1. `Schottky.chains_threshold` (**Theorem 1.1**): for the explicit parallel-row open ellipse
+     family on `OnePoint ℂ` indexed by row sizes `N : ℕ → ℕ` (`N k ≥ 2`), proves both directions of
+     the exact equivalence `TopologicallySchottky (rowResidual N) ↔ Summable (fun k => (1 : ℝ) / N k)`
+     (including open disks, closed-disk exteriors with `∞`, and halfplanes as round disks, and full
+     sphere homeomorphisms).
+  2. `Schottky.treeModulus_eq` (**Theorem 1.2**, combinatorial part): for arbitrary nonnegative
+     subdivision lengths `L : ℕ → ℕ`, proves the exact rooted vertex modulus identity
+     `treeModulus L = (1 + treeSeries L)⁻¹` in `ℝ≥0∞`.
+  3. `Schottky.compact_chain_obstruction` (**Theorem 1.5(a)**): for pairwise disjoint open round
+     spherical caps on the unit 2-sphere `CapSphere ⊂ ℝ³` with chordal metric, proves the exact
+     constant-16 finite contact-chain vertex-modulus bound
+     `chainVertexModulus (contactChains U E F) ≤ 16 / d ^ 2` (and `< ⊤`) for any disjoint compact
+     sets `E, F` with chordal image separation `d` (including empty endpoint sets).
+- **Supporting unconditional modules (`lean/Schottky/`, `72` additional audited declarations = `75`
+  total in `lean/PrintAxioms.lean`):**
+  - Explicit negative Problem 3.15 witness (`problem_315_negative`, linear rows `N k = k + 2`) and
+    roundable positive witness (`quadratic_rows_roundable`, quadratic rows);
+  - Full topological verification of the ellipse family (`row_conditions`, `rowRegion_contact_iff`:
+    open Jordan regions, pairwise disjointness, finite path contacts, no triple contacts, and
+    nullity in every continuous metric realization) and **Lemma 2.1** (`component_bijection`,
+    `image_iInter_closures`, `componentContactGraphIso`);
+  - Ordinary infinite simple-ray tree modulus (`treeSimpleRayModulus_exact`,
+    `treeSimpleRayModulus_zero_iff`, `binary_tree_modulus = 1/2`), spherical cap area bound
+    (`pi_mul_sq_diam_cap_le_four_mul_area`, `tsum_sq_diam_caps_le`), and complement-level
+    homeomorphism derivation (`compact_chain_obstruction_of_compl`).
 
-- `Goel_Ntalampekos_topological_Schottky_problem_v1.03.pdf` — Compiled preprint (30 pages, 5 figures; MD5 `6da70e14d7072ad82f2f00252562a9c4`).
-- `Goel_Ntalampekos_topological_Schottky_problem_v1.03.tex` — Self-contained LaTeX source (`pdflatex` builds identically to the PDF; MD5 `006bc68c8898691c91a1f03f37a9591e`).
+All proof modules build with **zero errors, zero `sorry`, zero custom Lean axioms, and zero
+`native_decide`**, depending strictly on Lean's three standard axioms (`propext`,
+`Classical.choice`, `Quot.sound`). `lean/RegistryChallenge.lean` is statement-side Comparator
+scaffolding containing strictly the `3` deliberate `sorry` placeholders.
 
-## Rights
+**Not formalized in Lean:** Circle-packing equivalence and arbitrary topological binary-tree
+realizations in **Theorem 1.2** (Steps 2–3), **Theorem 1.3** (non-Schottky topological gasket),
+**Proposition 1.4** (finite hexagonal cylinders in a ring), **Theorem 1.5(b)** (countable
+accumulation obstruction), **Theorems 1.6–1.9** (finitely-ended triangulations/gaskets,
+countable-vs.-Cantor end-space dichotomy, generalized Whyburn theorem for finite contact clusters,
+and infinite contact flowers), and **Proposition A.1** (Rodin–Sullivan Ring Lemma).
 
-All rights reserved.
+## What is in this repository
+
+- `lean/` — Lean 4.35.0 library (`Schottky/`), standalone Palomar challenge and solution
+  (`RegistryChallenge.lean`, `RegistrySolution.lean`), `comparator.json`, `formalization.yaml`,
+  `PrintAxioms.lean`, `CLAIM_MAP.tsv`, `AUDIT_NOTES.md`, `WHAT_TO_READ.md`, and verification script
+  (`scripts/check.sh`).
+- `.github/workflows/palomar-preflight.yml` — Palomar mechanical preflight workflow.
+- `LICENSE`, `NOTICE` — Apache License, Version 2.0.
+
+## License
+
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License, Version 2.0. See `LICENSE` and `NOTICE`.

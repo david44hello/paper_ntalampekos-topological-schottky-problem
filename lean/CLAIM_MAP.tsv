@@ -1,0 +1,11 @@
+Source	Claim	Coverage
+Theorem 1.1 / Section 2.2	Exact harmonic-series threshold for the parallel ellipse residual set	Schottky.chains_threshold
+Theorem 1.1 / Problem 3.15	Linear row lengths give a negative instance with all required hypotheses	Schottky.problem_315_negative
+Section 2.2	Quadratic row sizes admit a common rounding homeomorphism	Schottky.quadratic_rows_roundable
+Theorem 1.1	Open Jordan regions, finite path contacts, pairwise disjointness, no triple contact and null family	Schottky.row_conditions; Schottky.rowRegion_contact_iff
+Lemma 2.1	Component bijection, closure intersections and contact-graph isomorphism	Schottky.component_bijection; Schottky.image_iInter_closures; Schottky.componentContactGraphIso
+Theorem 1.2 Step 1	Subdivided binary tree vertex modulus, ordinary simple rays and exact parabolicity criterion	Schottky.treeModulus_eq; Schottky.treeSimpleRayModulus_exact; Schottky.treeSimpleRayModulus_zero_iff
+Theorem 1.2 Steps 2–3	Circle packing and arbitrary topological tree realizations	Outside checked scope
+Theorem 1.5(a)	Compact endpoint vertex modulus with constant 16 and finiteness, including the complement-level input	Schottky.compact_chain_obstruction; Schottky.compact_chain_obstruction_of_compl
+Section 3	Spherical cap area bound and arbitrary disjoint packing squared-diameter sum	Schottky.pi_mul_sq_diam_cap_le_four_mul_area; Schottky.tsum_sq_diam_caps_le
+Theorem 1.5(b), Theorems 1.3 and 1.6–1.9, Proposition 1.4, appendix	Countable accumulation, gaskets, triangulations, flowers and ring lemma	Outside checked scope
