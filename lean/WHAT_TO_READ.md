@@ -1,91 +1,56 @@
-# What to Read — Proof Guide
+# The ellipse threshold and its proof
 
-This guide explains what `lean/` proves, how its Lean statements correspond to the frozen `v1.03`
-manuscript (*Ntalampekos's (2026) topological Schottky problem has a negative answer*, Dave Goel,
-December 8, 2026, 30 pp.), and how the release is verified.
+Version 1.10 · December 12, 2026 · Dave Goel
 
-## 1. Standalone Compared Theorems (`RegistryChallenge.lean` / `RegistrySolution.lean`)
+## The compared statement
 
-All `3` declarations in `comparator.json` are **100% unconditional**, checked with exact definition
-matching (`"definition_names": []`), and depend strictly on Mathlib and Lean's three standard
-axioms (`propext`, `Classical.choice`, `Quot.sound`):
+[Theorem 1.1](https://doi.org/10.5281/zenodo.24983271) places Nₖ open ellipses in each row k ≥ 2. Their centers are ((2j−1)/(2Nₖ), 1/k) for 1 ≤ j ≤ Nₖ. Their horizontal and vertical semiaxes are 1/(2Nₖ) and 1/(4k(k+1)). The row sizes are positive integers tending to infinity. They need not increase monotonically.
 
-1. **`Schottky.chains_threshold`** (**Theorem 1.1**, TeX lines `307–320`, proved in
-   `Schottky/Threshold.lean` via `Schottky/Necessity.lean` and `Schottky/Sufficiency.lean`):
-   - For the paper's explicit parallel-row open ellipse family on `OnePoint ℂ` indexed by
-     `N : ℕ → ℕ` (`∀ k, 0 < N k` and `Tendsto N atTop atTop`), proves both directions
-     `TopologicallySchottky (⋃ i, rowRegionFamily N i)ᶜ ↔ Summable (fun k => (1 : ℝ) / N k)` over
-     full sphere homeomorphisms (with round regions covering open disks, closed-disk exteriors
-     containing `∞`, and halfplanes).
-2. **`Schottky.treeModulus_eq`** (**Theorem 1.2**, Step 1, TeX lines `323–331` & `477–486`, proved
-   in `Schottky/Tree.lean`):
-   - For arbitrary positive subdivision lengths `L : ℕ → ℕ` (`∀ k, 0 < L k`), proves the exact
-     rooted vertex modulus identity `treeModulus L = (1 + treeSeries L)⁻¹` in `ℝ≥0∞`.
-3. **`Schottky.compact_chain_obstruction`** (**Theorem 1.5(a)**, TeX lines `345–355` & `830–840`,
-   proved in `Schottky/ChainModulus.lean` via `Schottky/Caps.lean`):
-   - For pairwise disjoint open round spherical caps on the chordal unit 2-sphere `CapSphere ⊂ ℝ³`,
-     proves `chainVertexModulus (contactChains U E F) ≤ 16 / d ^ 2 ∧ 16 / d ^ 2 < ⊤` for any
-     disjoint compact sets `E, F` with chordal image separation `d` (including empty endpoint sets).
+The [independent statement](RegistryChallenge.lean) compares just the equivalence `Schottky.chains_threshold`. A homeomorphism of the whole sphere takes the complement of the union onto a Schottky set if and only if the series of reciprocals 1/Nₖ converges. The complement includes infinity and every ellipse boundary. A Schottky set is the complement of disjoint open round disks with distinct boundaries. In the complex plane with one point added at infinity, these disks can be ordinary open disks, exteriors of closed disks including infinity, or open half-planes. Lean row k corresponds to printed row k+2 and Lean column j to printed column j+1.
 
-## 2. Supporting Unconditional Modules (`Schottky/`, `72` Additional Audited Declarations)
+## Both directions
 
-All `75` audited declarations in `PrintAxioms.lean` (`3` compared targets + `72` supporting
-theorems and proof-bearing definitions across `17` modules under `lean/Schottky/`) are 100%
-unconditional:
+[Components](Schottky/Components.lean) recovers the individual complementary regions from the homeomorphism of residual sets. For [necessity](Schottky/Necessity.lean), the paper normalizes the image of infinity by a Möbius transformation. Lean instead chooses a compact part of the plane avoiding the preimage of infinity. Every sufficiently late row has a long chain inside it with uniformly separated image endpoints. The disk areas in that chart have finite sum. The triangle inequality and Cauchy–Schwarz force a cost of at least a fixed positive multiple of 1/Nₖ per such row.
 
-- **Problem 3.15 negative & positive instances (`Schottky/Threshold.lean`, `RowGeometry.lean`,
-  `Components.lean`):** `problem_315_negative` (linear rows `N k = k + 2` satisfy all proposed
-  hypotheses yet are not topologically Schottky), `quadratic_rows_roundable`, `row_conditions`,
-  `rowRegion_contact_iff`, and **Lemma 2.1** (`component_bijection`, `image_iInter_closures`,
-  `componentContactGraphIso`).
-- **Subdivided binary tree graph walks (`Schottky/TreePaths.lean`, `TreeExamples.lean`):**
-  `treeSimpleRayModulus_exact`, `treeSimpleRayModulus_zero_iff`, `binary_tree_modulus` (`= 1/2`),
-  and `dyadic_subdivision_parabolic`.
-- **Spherical cap packing & complement input (`Schottky/Caps.lean`, `CapComponents.lean`):**
-  `pi_mul_sq_diam_cap_le_four_mul_area`, `tsum_sq_diam_caps_le`, and
-  `compact_chain_obstruction_of_compl`.
+For [sufficiency](Schottky/Sufficiency.lean), summable half-widths give disjoint target strips whose heights approach zero. One increasing homeomorphism of the vertical coordinate rounds every ellipse and respects their accumulation line. It extends to the whole sphere. [Threshold](Schottky/Threshold.lean) combines the implications.
 
-## 3. Not Formalized
+## Supporting library and limits
 
-Recorded honestly in `CLAIM_MAP.tsv` and `AUDIT_NOTES.md`:
-- Circle-packing characterization and arbitrary topological binary-tree realizations in
-  **Theorem 1.2** (Steps 2–3);
-- **Theorem 1.3** (non-Schottky topological gasket), **Proposition 1.4** (finite hexagonal
-  cylinders in a ring), **Theorem 1.5(b)** (countable accumulation obstruction),
-  **Theorems 1.6–1.9** (finitely-ended triangulations/gaskets, countable-vs.-Cantor end-space
-  dichotomy, generalized Whyburn theorem for finite contact clusters, infinite contact flowers),
-  and **Proposition A.1** (Rodin–Sullivan Ring Lemma).
+The library proves the topological conditions and the finite path contacts. Row sizes k give the negative example for Problem 3.15. Row sizes k² give a positive example. The [claim map](CLAIM_MAP.tsv) and [correspondence notes](AUDIT_NOTES.md) distinguish these results and the other library theorems from the comparison.
 
-## 4. Verification
+- [Tree](Schottky/Tree.lean) proves the combinatorial part of Theorem 1.2. For positive integer subdivision lengths Lₖ indexed by depth k ≥ 1, the rooted vertex modulus equals the reciprocal of one plus the sum of Lₖ / 2ᵏ. This is zero for a divergent sum.
+- [ChainModulus](Schottky/ChainModulus.lean) proves Theorem 1.5(a). One homeomorphism onto the unit sphere must send the given regions to pairwise disjoint open spherical caps. For disjoint compact endpoint sets, the finite contact-chain vertex modulus is at most 16/d², a finite bound, where d is the chordal distance between their images. Empty endpoint sets are allowed. The proof makes no claim of optimality for 16.
 
-Independently verified from a cold clone of the frozen bundle (`2c616e691739775d5f83c77be22dc554280bdf85`,
-tree `0dcece991172c8a8ef2e34b3fe9810092b3b6ca0`; all `34` remaining files including all `20` `.lean`
-files, `comparator.json`, `CLAIM_MAP.tsv`, and scripts carry over byte-identically) on Lean `v4.35.0`
-(`eb6cafb7290e8bd5f2937522d8d804f58f02bafc`):
+The scope excludes the circle-packing steps of Theorem 1.2, Theorem 1.3, Proposition 1.4, Theorem 1.5(b), Theorems 1.6–1.9 and Proposition A.1.
 
-- **Cold `bash scripts/check.sh`:** `Build completed successfully` (`3,812` / `2,485` / `3,799` jobs),
-  **`0` errors and `0` warnings** across all `18` zero-sorry proof modules (`3` deliberate
-  statement-side `sorry` placeholders confined to `RegistryChallenge.lean`);
-  `FROZEN_STATEMENTS_SHA256SUMS` `2/2 OK`; `Verified 75 named axiom reports, including all 3
-  compared declarations`; clean git working tree.
-- **Full Public Axiom Probe:** All `85/85` public `Schottky.*` theorems depend strictly on
-  `[propext, Classical.choice, Quot.sound]` (`0` custom axioms, `0` `native_decide`).
-- **Whole-Library Kernel Replay (`7/7` kernels):**
-  - `leanchecker` `.olean` replay: `18/18` proof modules accepted (`318 s`, peak RSS `3.3 GB`).
-  - `leanexport`: `239/239` safe names (`missing=0`, `2` skipped unsafe/partial native-replay-only),
-    `50,366` declaration records (`339,045,590` bytes, SHA-256
-    `bbaf0c734417b2456cd40342adbfa52603ac6a22e9bc67432f541eadefbce19e`), axioms strictly
-    `[propext, Quot.sound, Classical.choice]`.
-  - Accepted by all `6/6` bundled export checkers (`leanchecker --from-export`,
-    `leanchecker-paranoid --from-export`, `lean4lean --import` `50,363` decls, bundled `nanoda`
-    `52,408` decls, `con-leche --verified` `50,366` decls, `con-ron --verified` `50,366` decls)
-    plus standalone **`nanoda 0.4.32`** (`52,408` decls, `0` typechecker errors).
-- **Sandboxed `bwrap` `lake comparator` (`4/4` PASS, `7/7` kernels across all `3` targets,
-  `"definition_names": []`):**
-  1. Standard (`Lean default`): `Your solution is okay!`;
-  2. External standalone `nanoda 0.4.32` (7th kernel): `Your solution is okay!`;
-  3. `--paranoid` (all `6/6` bundled kernels: `Lean paranoid`, `lean4lean` `50,098` decls, bundled
-     `nanoda`, `con-leche --verified` `50,101` decls, `con-ron --verified` `50,101` decls,
-     `Lean default`): `Your solution is okay!`;
-  4. Negative-control mutation (`(hL : ∀ k, 0 < L k)` -> `(hL : ∀ k, 1 < L k)` in
-     `Schottky.treeModulus_eq`): rejected (`exit 1`).
+## Proof library checks
+
+Lean 4.35.0 with the pinned Mathlib revision suffices. The solution and library use only `propext`, `Classical.choice` and `Quot.sound`. The fresh [check command](README.md#how-to-verify) built all proof modules and checked the 75 names selected in [PrintAxioms](PrintAxioms.lean), including the compared declaration. The independent statement contains one deliberate `sorry`. No proof in the solution or library uses it.
+
+The 17 library modules, solution imports, axiom probe and build pins are unchanged from commit `2c616e691739775d5f83c77be22dc554280bdf85`. The separate check of 85 public theorems and the following replay results carry over on those identical sources.
+
+- Lean's module replay checked 18 compiled modules. The export covered all 239 requested safe names in 50,366 records including dependencies. Two further declarations were covered only by module replay. The SHA-256 of the export is `bbaf0c734417b2456cd40342adbfa52603ac6a22e9bc67432f541eadefbce19e`.
+- All seven export checks passed. The runs used Lean default and Lean paranoid in export mode, lean4lean in import mode, bundled NanoDa, con-leche and con-ron in verified mode, and standalone NanoDa 0.4.32. The two NanoDa runs use the same implementation. Standalone NanoDa checked 52,408 declarations with zero typechecking errors and one diagnostic when printing axioms.
+
+## Comparison
+
+From the Lean project directory, run the following with Comparator installed.
+
+```sh
+lake comparator --config=comparator.json
+lake comparator --paranoid --config=comparator.json
+```
+
+The [configuration](comparator.json) permits only the three standard axioms. Its theorem list contains only `Schottky.chains_threshold`. The [solution](RegistrySolution.lean) imports the proof. Comparator checks the Lean statement against this solution. Correspondence to the published theorem requires a separate reading.
+
+The single-target comparison at `7ae73e694f147a9f7878c059baf415464b6116b6` passed in three configurations.
+
+| Configuration | Checks that accepted the solution |
+|---|---|
+| Standard | Lean default |
+| External | Standalone NanoDa 0.4.32 and Lean default |
+| Paranoid | Lean paranoid, lean4lean (48,320 declarations), bundled NanoDa, con-leche and con-ron in verified mode (48,323 declarations each), and Lean default |
+
+The external configuration uses a copy of `comparator.json` with `enable_nanoda` set to false and `external_kernels.nanoda` set to a one-element array containing the path of the standalone 0.4.32 binary. The two NanoDa configurations run the same implementation. Default and paranoid are two modes of Lean.
+
+As a negative control, a separate copy of the statement negated the summability condition. That file compiled. Comparator rejected the resulting mismatch for `Schottky.chains_threshold` with exit status 1.
