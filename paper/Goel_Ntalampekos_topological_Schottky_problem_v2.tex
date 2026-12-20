@@ -13,6 +13,8 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc,patterns,positioning,shapes.geometric}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,pdftitle={Ntalampekos's (2026) topological Schottky problem has a negative answer},pdfauthor={Dave Goel}]{hyperref}
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -50,17 +52,30 @@
 
 \title[Ntalampekos's (2026) topological Schottky problem has a negative answer]{Ntalampekos's (2026) topological Schottky problem has a negative answer}
 \author{Dave Goel}
-\date{First version: December 8, 2026. This version: December 8, 2026.}
+\date{}
 \subjclass[2020]{Primary 30C20, 54F15; Secondary 30C62, 52C26, 05C10}
 \keywords{Schottky set, topological gasket, circle packing, vertex extremal length, Whyburn's theorem, uniformization}
 
 \begin{document}
 
-\begin{abstract}
-We answer Ntalampekos's (2026) topological Schottky problem in the negative. Three elementary necessary conditions---pairwise closures meet in at most one point, no three closures share a point, and diameters shrink to zero---do not suffice for a sphere homeomorphism to map the complement of disjoint Jordan regions onto a Schottky set (the complement of pairwise disjoint open round disks on the sphere). Counterexamples already occur for infinite null families whose contact components are finite paths of degree at most two (governed by an exact harmonic-series threshold), as well as for infinite binary trees and topological gaskets. We establish universal discrete-modulus obstructions on countably accumulating graphs, characterize finitely-ended planar triangulations and Apollonian gaskets via vertex extremal length, prove a sharp topological divide between countable and Cantor accumulation sets, and extend Whyburn's (1958) theorem to vanishing-diameter finite touching clusters and infinite contact stars. A complete topological characterization of Schottky sets remains open.
-\end{abstract}
-
 \maketitle
+\begin{center}
+\vspace{-1.0\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.24983271}{First version: December 8, 2026.}\footnotemark[1]\quad This version: December 20, 2026.
+\end{center}
+\vspace{0.3\baselineskip}
+
+\begin{abstract}
+We answer Ntalampekos's (2026) topological Schottky problem in the negative. Three elementary necessary conditions---pairwise closures meet in at most one point, no three closures share a point, and diameters shrink to zero---do not suffice for a sphere homeomorphism to map the complement of disjoint Jordan regions onto a Schottky set (the complement of pairwise disjoint open round disks on the sphere). Counterexamples already occur for infinite null families whose contact components are finite paths of degree at most two (governed by an exact harmonic-series threshold), as well as for infinite binary trees and topological gaskets. We establish universal discrete-modulus obstructions on countably accumulating graphs, characterize finitely-ended planar triangulations and Apollonian gaskets via vertex extremal length, prove a sharp topological divide between countable and Cantor accumulation sets, and extend Whyburn's (1958) theorem to vanishing-diameter finite touching clusters and infinite contact stars. A complete topological characterization of Schottky sets remains open. Parts of the results are verified in Lean.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{Public chronology (UTC):
+\begin{itemize}[leftmargin=1.0em,topsep=0pt,itemsep=0pt,parsep=0pt]
+\raggedright
+\item \textbf{2026-12-08, 18:02 UTC (\texttt{v1.03}, GitHub):} \url{https://github.com/david44hello/paper_ntalampekos-topological-schottky-problem/tree/v1.03}
+\item \textbf{2026-12-08, 18:06 UTC (\texttt{v1.03}, Zenodo):} \href{https://doi.org/10.5281/zenodo.24983271}{doi:10.5281/zenodo.24983271} (latest at \href{https://doi.org/10.5281/zenodo.24983270}{doi:10.5281/zenodo.24983270} and Hexagon \url{https://hexagonmath.org/2612.00831} with \href{https://github.com/david44hello/paper_ntalampekos-topological-schottky-problem/tree/main/timestamps}{timestamp proofs} on GitHub).
+\end{itemize}}
+\footnotetext[2]{We verify in Lean the exact threshold for the rows of ellipses used in our counterexample. Verified in Lean~4 from Lean's three standard axioms alone, checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000046&version=1} with Lean source at \url{https://github.com/david44hello/paper_ntalampekos-topological-schottky-problem/tree/v2.02/lean} --- Details: covers Theorem~\ref{thm:chains} (convergence of the sum of reciprocal row sizes, with the linear choice $N_k = k$ giving the counterexample to Ntalampekos's Problem~3.15); the remaining theorems are outside Lean.}
+\setcounter{footnote}{2}
 
 \section{Introduction and main results}\label{sec:intro}
 
@@ -1606,7 +1621,7 @@ By monotonicity of conformal modulus, $\frac{1}{2\pi}\log R = \Mod(\{1 < |z| < R
 \end{proof}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \begin{thebibliography}{99}
 
