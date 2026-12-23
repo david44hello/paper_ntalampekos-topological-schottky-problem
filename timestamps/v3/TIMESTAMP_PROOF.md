@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-23 04:13:44 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `67782a71d81f5f7721f114c370ba207d61a1f4bb4b473ff73f4d7cd2e5ead2ff`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-23 04:13:38 UTC** (signed by DigiCert, serial `0x6B453B90D63EF03C4C5732987CB55AC2`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-23 04:13 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981274 at 2026-12-23 04:28:17 UTC** (block hash `00000000000000000001b62aac61b452bda937f6c23588d9a92f26a895c3c306`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `67782a71d81f5f7721f114c370ba207d61a1f4bb4b473ff73f4d7cd2e5ead2ff`) at **`2026-12-23 04:13:38 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `Goel_Ntalampekos_topological_Schottky_problem_v3_frozen.pdf.tsr` certifies `Goel_Ntalampekos_topological_Schottky_problem_v3_frozen.pdf` (SHA-256 `16422aacb9357c4a43a08e0a30a391be4feb4558ddc6e1458aaae784485a35e8`) at **`2026-12-23 04:13:38 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `67782a71d81f5f7721f114c370ba207d61a1f4bb4b473ff73f4d7cd2e5ead2ff`) — **Pending Bitcoin confirmation — submitted 2026-12-23 04:13 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `Goel_Ntalampekos_topological_Schottky_problem_v3_frozen.pdf.ots` certifies `Goel_Ntalampekos_topological_Schottky_problem_v3_frozen.pdf` (SHA-256 `16422aacb9357c4a43a08e0a30a391be4feb4558ddc6e1458aaae784485a35e8`) — **Pending Bitcoin confirmation — submitted 2026-12-23 04:13 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `67782a71d81f5f7721f114c370ba207d61a1f4bb4b473ff73f4d7cd2e5ead2ff`) — **Confirmed in Bitcoin block #981274 at `2026-12-23 04:28:17 UTC`** (block `00000000000000000001b62aac61b452bda937f6c23588d9a92f26a895c3c306`).
+- **OpenTimestamps (`.ots`):** `Goel_Ntalampekos_topological_Schottky_problem_v3_frozen.pdf.ots` certifies `Goel_Ntalampekos_topological_Schottky_problem_v3_frozen.pdf` (SHA-256 `16422aacb9357c4a43a08e0a30a391be4feb4558ddc6e1458aaae784485a35e8`) — **Confirmed in Bitcoin block #981274 at `2026-12-23 04:28:17 UTC`** (block `00000000000000000001b62aac61b452bda937f6c23588d9a92f26a895c3c306`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25551212
