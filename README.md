@@ -1,23 +1,28 @@
 # Ntalampekos's (2026) topological Schottky problem has a negative answer
 
 **Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (December 20, 2026 UTC; mathematics unchanged, Palomar registry and Lean 4 formalization links added)  
-**Preprint (Hexagon Math):** [hexagonmath.org/2612.00831](https://hexagonmath.org/2612.00831)  
-**Preprint (Zenodo Concept DOI — latest version):** [10.5281/zenodo.24983270](https://doi.org/10.5281/zenodo.24983270) (v1: [10.5281/zenodo.24983271](https://doi.org/10.5281/zenodo.24983271))  
-**Palomar Registry:** [`PALOMAR-2026-12-14-000046`](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000046&version=1)  
-**Lean 4 Formalization:** [`v2.02`](https://github.com/david44hello/paper_ntalampekos-topological-schottky-problem/tree/v2.02)
+**Version:** v3  
+**Permanent record:** https://mathpreprints.org/IKBXL.AIJPJ  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25551212  
+**Preprint (Zenodo, all versions):** https://doi.org/10.5281/zenodo.24983270  
+**Preprint (Hexagon):** https://hexagonmath.org/2612.00831
 
-[v2 Preprint PDF](paper/Goel_Ntalampekos_topological_Schottky_problem_v2.pdf) · [v2 LaTeX source](paper/Goel_Ntalampekos_topological_Schottky_problem_v2.tex)
+[Read the paper](paper/Goel_Ntalampekos_topological_Schottky_problem_v3.pdf) · [LaTeX source](paper/Goel_Ntalampekos_topological_Schottky_problem_v3.tex)
 
 ## Abstract
 
-We answer Ntalampekos's (2026) topological Schottky problem in the negative. Three elementary necessary conditions—pairwise closures meet in at most one point, no three closures share a point, and diameters shrink to zero—do not suffice for a sphere homeomorphism to map the complement of disjoint Jordan regions onto a Schottky set (the complement of pairwise disjoint open round disks on the sphere). Counterexamples already occur for infinite null families whose contact components are finite paths of degree at most two (governed by an exact harmonic-series threshold), as well as for infinite binary trees and topological gaskets. We establish universal discrete-modulus obstructions on countably accumulating graphs, characterize finitely-ended planar triangulations and Apollonian gaskets via vertex extremal length, prove a sharp topological divide between countable and Cantor accumulation sets, and extend Whyburn's (1958) theorem to vanishing-diameter finite touching clusters and infinite contact stars. A complete topological characterization of Schottky sets remains open. Parts of the results are verified in Lean.
+We answer Ntalampekos's (2026) topological Schottky problem in the negative. Three elementary necessary conditions—pairwise closures meet in at most one point, no three closures share a point, and diameters shrink to zero—do not suffice for a sphere homeomorphism to map the complement of disjoint Jordan regions onto a Schottky set (the complement of pairwise disjoint open round disks on the sphere). Counterexamples already occur for infinite null families whose contact components are finite paths of degree at most two (governed by an exact harmonic-series threshold), as well as for infinite binary trees and topological gaskets. We establish universal discrete-modulus obstructions on countably accumulating graphs, characterize finitely-ended planar triangulations and Apollonian gaskets via vertex extremal length, prove a sharp topological divide between countable and Cantor accumulation sets, and extend Whyburn's (1958) theorem to vanishing-diameter finite touching clusters and infinite contact stars. A complete topological characterization of Schottky sets remains open.
 
 ## Contents
 
-- `paper/Goel_Ntalampekos_topological_Schottky_problem_v2.pdf` — Version `v2` preprint PDF (30 pages, US Letter).
-- `paper/Goel_Ntalampekos_topological_Schottky_problem_v2.tex` — Complete standalone comment-free LaTeX source for version `v2`.
-- Lean 4 formalization preserved verbatim at tag [`v2.02`](https://github.com/david44hello/paper_ntalampekos-topological-schottky-problem/tree/v2.02) (registered at [`PALOMAR-2026-12-14-000046`](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000046&version=1)).
+- `paper/Goel_Ntalampekos_topological_Schottky_problem_v3.pdf` — preprint PDF (`v3`, 30 pages).
+- `paper/Goel_Ntalampekos_topological_Schottky_problem_v3.tex` — LaTeX source (`v3`).
+
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_ntalampekos-topological-schottky-problem/tree/v2.02/lean (checked with `lake comparator` using `nanoda` 0.4.32; registered on Palomar at https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000046&version=1 ). The one checked statement (the equivalence in Theorem 1.1 for the rows of ellipses: a homeomorphism of the sphere maps the complement of the ellipses onto a Schottky set exactly when the reciprocal row sizes have a finite sum) is proved unconditionally using only Lean's three standard axioms. The other theorems are not formalized as stated.
+
+The Lean folder also holds a library of supporting statements outside this check, listed in the files of the folder at tag `v2.02`.
 
 ## Rights
 
